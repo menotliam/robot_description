@@ -489,9 +489,11 @@ def run_idle(path, outdir, backend):
                 map_cells_changed_max=int(ch.max()) if len(ch) else 0,
                 map_cells_changed_final=int(ch[-1]) if len(ch) else 0,
                 m2o_changes_idle=m2o_changes,
-                slam_err_start_cm=float(r['e_slam'][i0] * 100), slam_err_end_cm=float(r['e_slam'][-1] * 100),
-                slam_head_start_deg=float(r['h_slam'][i0]), slam_head_end_deg=float(r['h_slam'][-1]),
-                odom_since_node_max_m=float(od_since_node.max()))
+                slam_err_start_cm=float(r['e_slam'][i0 + np.argmax(np.isfinite(r['e_slam'][i0:]))] * 100),
+                slam_err_end_cm=float(r['e_slam'][-1] * 100),
+                slam_head_start_deg=float(r['h_slam'][i0 + np.argmax(np.isfinite(r['h_slam'][i0:]))]),
+                slam_head_end_deg=float(r['h_slam'][-1]),
+                odom_since_node_max_m=float(np.nanmax(od_since_node)))
     with open(outdir / f'{name}_idle_summary.csv', 'w', newline='') as f:
         csv.writer(f).writerows(summ.items())
     rows = [
