@@ -34,6 +34,7 @@ setup(
         'console_scripts': [
               'diff_drive_odometry = robot_description.diff_drive_odometry:main',
               'route_driver = robot_description.route_driver:main',
+              'nav_mission = robot_description.nav_mission:main',
         ],
     },
 )
