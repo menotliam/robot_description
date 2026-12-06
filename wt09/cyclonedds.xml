@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<CycloneDDS>
+  <Domain>
+    <General>
+      <!-- The WSL2 test host dropped larger RTPS datagrams, including LaserScan. -->
+      <MaxMessageSize>1200B</MaxMessageSize>
+      <FragmentSize>1000B</FragmentSize>
+    </General>
+    <Discovery>
+      <MaxAutoParticipantIndex>40</MaxAutoParticipantIndex>
+    </Discovery>
+  </Domain>
+</CycloneDDS>
